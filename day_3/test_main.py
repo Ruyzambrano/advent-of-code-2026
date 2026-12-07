@@ -1,6 +1,6 @@
 from pytest import fixture, mark
 
-from main import find_squares
+from main import find_squares, find_rotated_squares
 
 
 @fixture
@@ -114,6 +114,62 @@ def full_thirty():
     ]
 
 
+@fixture
+def diagonal_square():
+    return [
+        ".#...", 
+        "....#", 
+        ".....", 
+        "#....", 
+        "...#."
+    ]
+
+
+@fixture
+def diamond_square():
+    return [
+        "..#..", 
+        ".....", 
+        "#...#", 
+        ".....", 
+        "..#.."
+    ]
+
+
+@fixture
+def bigger_diamond():
+    return [
+        "....#..", 
+        ".......", 
+        "#......", 
+        ".......", 
+        "......#", 
+        ".......", 
+        "..#...."]
+
+
+@fixture
+def six_diagonals():
+    return [
+        "..#....", 
+        "....#..", 
+        ".#....#", 
+        "...#...", 
+        "#....#.", 
+        "..#....", 
+        "....#.."]
+
+
+@fixture
+def five_dense():
+    return [
+        "#.###", 
+        ".##.#", 
+        "##.##", 
+        ".#.#.", 
+        ".##.#"]
+
+
 @mark.parametrize(
     "board_name, score",
     [
@@ -132,3 +188,15 @@ def full_thirty():
 def test_find_squares(board_name, score, request):
     board = request.getfixturevalue(board_name)
     assert find_squares(board) == score
+
+
+@mark.parametrize(
+    "board_name, score",
+    [
+        ("diagonal_square", 1),
+        ("diamond_square", 1)
+    ]
+)
+def test_find_rotated_squares(board_name, score, request):
+    board = request.getfixturevalue(board_name)
+    assert find_rotated_squares(board) == score

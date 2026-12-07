@@ -11,6 +11,6 @@ def test_rearrange_instructions():
     assert rearrange_instructions("vrvbvg") == "rvvvbg"
 
 
-@pytest.mark.parametrize("input_instruction, score", [("vrvbvgh", 33), ("groovyyoyo", 55), ("roygbvroygbvroygbv", 103)])
+@pytest.mark.parametrize("input_instruction, score", [("vrvbvg", 33), ("groovyyoyo", 55), ("roygbvroygbvroygbv", 103)])
 def test_rearrange_for_best_score(input_instruction, score):
     assert rainbow_walk(rearrange_instructions(input_instruction)) == score

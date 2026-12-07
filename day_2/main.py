@@ -52,7 +52,7 @@ def score_steps(instructions: str) -> int:
 def rainbow_walk(instructions: str) -> int:
     score = 0
     if not isinstance(instructions, list):
-        instructions_letters =list(instructions)
+        instructions = list(instructions)
     current_letter = "r"
     scoring_matrix = {
                         "r": 0,
@@ -62,8 +62,8 @@ def rainbow_walk(instructions: str) -> int:
                         "b": 4,
                         "v": 5
                     }
-    while len(instructions_letters) > 0:
-        next_letter = instructions_letters.pop(0)
+    while len(instructions) > 0:
+        next_letter = instructions.pop(0)
         distance = scoring_matrix.get(next_letter) - scoring_matrix.get(current_letter)
         if distance <= 0:
             distance += 6
@@ -81,13 +81,23 @@ def rearrange_instructions(instructions: str) -> list[str]:
         "b": "bgyorv",
         "v": "vbgyor"
     }
-    new_order = []
+    
     instruction_list = list(instructions)
-    new_order.pop(0)
+    current_letter = "r"
+    new_order = []
     while len(instruction_list) > 0:
-        new_order[-1]
+        priority_order = furthest_letter.get(current_letter)
+        for letter in priority_order:
+                try:
+                    index_item = instruction_list.index(letter)
+                    current_letter = instruction_list.pop(index_item)
+                    new_order.append(current_letter)
+                    break
+                except:
+                    pass
+    return "".join(new_order)
         
 
 if __name__ == "__main__":
     data = read_input("input.txt")
-    print(rainbow_walk(data))
+    print(rainbow_walk(rearrange_instructions(data)))
